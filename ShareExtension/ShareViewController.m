@@ -416,7 +416,10 @@
         [self cancel];
         [self.extensionContext completeRequestReturningItems:nil completionHandler:nil];
     }]];
-    [self presentViewController:c animated:YES completion:nil];
+    
+    [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+        [self presentViewController:c animated:YES completion:nil];
+    }];
 }
 
 -(void)fileUploadTooLarge {
@@ -426,7 +429,10 @@
         [self cancel];
         [self.extensionContext completeRequestReturningItems:nil completionHandler:nil];
     }]];
-    [self presentViewController:c animated:YES completion:nil];
+    
+    [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+        [self presentViewController:c animated:YES completion:nil];
+    }];
 }
 
 -(void)fileUploadDidFinish {
