@@ -4734,9 +4734,13 @@ NSArray *_sortedChannels;
             } else {
                 CLS_LOG(@"Unable to export a file representation of selected item: %@ (%@)", error.localizedDescription, p.registeredTypeIdentifiers);
                 
-                UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Error" message:@"Unable to export file." preferredStyle:UIAlertControllerStyleAlert];
+                UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Error" message:[NSString stringWithFormat:@"Unable to export file for type %@\n\n%@", p.registeredTypeIdentifiers, error.localizedDescription] preferredStyle:UIAlertControllerStyleAlert];
                 [alert addAction:[UIAlertAction actionWithTitle:@"Ok" style:UIAlertActionStyleCancel handler:nil]];
-                [self presentViewController:alert animated:YES completion:nil];
+                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                    [self presentViewController:alert animated:YES completion:nil];
+                }];
+                
+                return;
             }
         }];
     }
